@@ -14,6 +14,8 @@ function App() {
   const [todos, setTodos] = useLocalStorage<Todo[]>('todos:v1', [])
   const [touched, setTouched] = useState(false)
 
+  const remainingCount = todos.filter((t) => !t.completed).length
+
   const trimmedTitle = title.trim()
   const canSubmit = trimmedTitle.length > 0
 
@@ -56,6 +58,9 @@ function App() {
           </h1>
           <p className="mt-2 text-center text-sm text-slate-400">
             Add, complete, and delete tasks.
+          </p>
+          <p className="mt-2 text-center text-xs text-slate-500">
+            {remainingCount} remaining
           </p>
         </header>
 
@@ -123,6 +128,10 @@ function App() {
               </ul>
             )}
           </div>
+
+          <p className="mt-6 text-center text-xs text-slate-500">
+            Saved locally in your browser.
+          </p>
         </section>
       </div>
     </div>
