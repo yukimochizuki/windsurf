@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import { useLocalStorage } from './hooks/useLocalStorage'
 
 type Todo = {
   id: string
@@ -10,7 +11,7 @@ type Todo = {
 
 function App() {
   const [title, setTitle] = useState('')
-  const [todos, setTodos] = useState<Todo[]>([])
+  const [todos, setTodos] = useLocalStorage<Todo[]>('todos:v1', [])
   const [touched, setTouched] = useState(false)
 
   const trimmedTitle = title.trim()
