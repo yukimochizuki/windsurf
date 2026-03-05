@@ -23,7 +23,10 @@ function App() {
 
     const now = Date.now()
     const newTodo: Todo = {
-      id: typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(now),
+      id:
+        typeof crypto !== 'undefined' && 'randomUUID' in crypto
+          ? crypto.randomUUID()
+          : String(now),
       title: trimmedTitle,
       completed: false,
       createdAt: now,
@@ -35,7 +38,9 @@ function App() {
   }
 
   const toggleTodo = (id: string) => {
-    setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)))
+    setTodos((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)),
+    )
   }
 
   const deleteTodo = (id: string) => {
@@ -46,8 +51,12 @@ function App() {
     <div className="min-h-screen bg-slate-950 text-slate-50 flex items-center justify-center p-6">
       <div className="w-full max-w-2xl">
         <header>
-          <h1 className="text-center text-4xl font-bold tracking-tight">ToDo</h1>
-          <p className="mt-2 text-center text-sm text-slate-400">Add, complete, and delete tasks.</p>
+          <h1 className="text-center text-4xl font-bold tracking-tight">
+            ToDo
+          </h1>
+          <p className="mt-2 text-center text-sm text-slate-400">
+            Add, complete, and delete tasks.
+          </p>
         </header>
 
         <section className="mt-8 rounded-xl bg-slate-900/60 p-6 shadow">
@@ -93,7 +102,13 @@ function App() {
                       checked={todo.completed}
                       onChange={() => toggleTodo(todo.id)}
                     />
-                    <span className={todo.completed ? 'flex-1 text-slate-400 line-through' : 'flex-1'}>
+                    <span
+                      className={
+                        todo.completed
+                          ? 'flex-1 text-slate-400 line-through'
+                          : 'flex-1'
+                      }
+                    >
                       {todo.title}
                     </span>
                     <button
